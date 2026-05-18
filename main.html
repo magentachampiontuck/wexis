@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wexis Client</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+<canvas id="wave-canvas"></canvas>
+<div id="preloader"><div class="pre-logo">WEXIS</div><div class="pre-bar-wrap"><div class="pre-bar"></div></div><div class="pre-check">Проверка безопасности...</div></div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  <div class="notif-icon" id="notif-icon">✓</div>
+  <div class="notif-body"><div class="notif-title" id="notif-title">Успешно</div><div class="notif-msg" id="notif-msg">Действие выполнено</div></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title" id="modal-title">Купить подписку</div>
+    <div class="modal-desc" id="modal-desc">Подтвердите покупку</div>
+    <div class="modal-info">
+      <div class="modal-row"><span>Тариф</span><span id="modal-plan">—</span></div>
+      <div class="modal-row"><span>Сумма</span><span class="modal-price" id="modal-price">—</span></div>
+    </div>
+    <div class="form-group"><label class="form-label">Промокод</label><input type="text" class="form-input" placeholder="WEXIS2025" id="promo-input"></div>
+    <button class="btn-form" onclick="confirmPurchase()">Оплатить →</button>
+  </div>
+</div>
+
+<!-- ========== LANDING ========== -->
+<div class="page active" id="page-landing">
+<nav class="nav" id="nav">
+  <div class="nav-brand" onclick="goTo('landing')"><img src="logo.png" alt="W" onerror="this.outerHTML='<div style=&quot;width:22px;height:22px;background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#4ade80&quot;>W</div>'"><span>Wexis</span></div>
+  <ul class="nav-center">
+    <li><a onclick="scrollToEl('features')">Преимущества</a></li>
+    <li><a onclick="scrollToEl('pricing')">Товары</a></li>
+    <li><a onclick="scrollToEl('reviews')">Обзоры</a></li>
+  </ul>
+  <div class="nav-right" id="nav-auth">
+    <button class="btn-nav-ghost" onclick="goTo('login')">Войти</button>
+    <button class="btn-nav" onclick="goTo('register')">Авторизация</button>
+  </div>
+  <div class="nav-right" id="nav-user" style="display:none;">
+    <button class="btn-nav" onclick="goTo('dashboard')">Кабинет →</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-logo-glow"><img src="logo.png" alt="W"></div>
+  <h1>Открой новые<br>возможности</h1>
+  <p class="hero-sub">Wexis — твой главный инструмент для достижения вершин. Эстетика минимализма с максимальной производительностью.</p>
+  <div class="hero-actions">
+    <button class="btn-main" onclick="scrollToEl('pricing')"><span>Получить доступ</span><div class="btn-shine"></div></button>
+    <button class="btn-outline" onclick="scrollToEl('features')">Подробнее →</button>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="reveal"><div class="stat-num" data-target="15000">0</div><div class="stat-label">Пользователей</div></div>
+    <div class="reveal reveal-d1"><div class="stat-num" data-target="99">0</div><div class="stat-label">% Undetected</div></div>
+    <div class="reveal reveal-d2"><div class="stat-num" data-target="312">0</div><div class="stat-label">Обновлений</div></div>
+    <div class="reveal reveal-d3"><div class="stat-num" data-target="24">0</div><div class="stat-label">/ 7 Поддержка</div></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="section-tag reveal">✦ Возможности</div>
+      <h2 class="section-title reveal">Всё что нужно<br>для победы</h2>
+      <p class="section-sub reveal">Минимум настроек, максимум результата.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card feat-big reveal" style="grid-row:span 2;transform:perspective(800px) rotateY(6deg) rotateX(-2deg);">
+        <div class="feat-icon-box"><span class="fi">◈</span></div>
+        <h3>Красивый визуал</h3>
+        <p>Эстетика доминирования. Настраивай каждый пиксель интерфейса под себя, сохраняя идеальную чёткость.</p>
+      </div>
+      <div class="feat-card reveal" style="transform:perspective(800px) rotateY(-4deg) rotateX(3deg);">
+        <div class="feat-icon-box"><span class="fi">↯</span></div>
+        <h3>Быстрый запуск</h3>
+        <p>Минимум настроек — максимум результата. Запускай за секунды.</p>
+      </div>
+      <div class="feat-card reveal reveal-d1" style="transform:perspective(800px) rotateY(-3deg) rotateX(-2deg);">
+        <div class="feat-icon-box"><span class="fi">◎</span></div>
+        <h3>Качественные обходы</h3>
+        <p>Уникальные методы, невидимые для серверных проверок.</p>
+      </div>
+      <div class="feat-card feat-tall reveal reveal-d2" style="grid-row:span 2;transform:perspective(800px) rotateY(5deg) rotateX(2deg);">
+        <div class="feat-icon-box"><span class="fi">↻</span></div>
+        <h3>Частые обновления</h3>
+        <p>Ежедневно анализируем изменения в защите и оперативно доставляем апдейты прямо в клиент.</p>
+      </div>
+      <div class="feat-card reveal reveal-d3" style="transform:perspective(800px) rotateY(-5deg) rotateX(1deg);">
+        <div class="feat-icon-box"><span class="fi">⊕</span></div>
+        <h3>Быстрая поддержка</h3>
+        <p>Команда готова ответить на любой вопрос и помочь с настройкой.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="section-tag reveal">— Тарифы</div>
+      <h2 class="section-title reveal">Выбери свой план</h2>
+      <p class="section-sub reveal">Честные цены. Без скрытых платежей.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-name">30 дней</div>
+        <div class="price-amount">399<span>₽</span></div>
+        <div class="price-period">~13₽/день</div>
+        <ul class="price-features"><li>Все функции</li><li>Обновления</li><li>Поддержка 24/7</li></ul>
+        <button class="btn-buy-out" onclick="openBuyModal('30 дней','399 ₽','30')">Выбрать</button>
+      </div>
+      <div class="price-card featured reveal reveal-d1">
+        <div class="price-badge">Популярный</div>
+        <div class="price-name">Навсегда</div>
+        <div class="price-amount">699<span>₽</span></div>
+        <div class="price-period">единоразово</div>
+        <ul class="price-features"><li>Все функции</li><li>Вечные обновления</li><li>Приоритет поддержки</li><li>Ранний доступ</li><li>Закрытое сообщество</li></ul>
+        <button class="btn-buy" onclick="openBuyModal('Навсегда','699 ₽','lifetime')">Купить →</button>
+      </div>
+      <div class="price-card reveal reveal-d2">
+        <div class="price-name">90 дней</div>
+        <div class="price-amount">499<span>₽</span></div>
+        <div class="price-period">~5.5₽/день</div>
+        <ul class="price-features"><li>Все функции</li><li>Обновления</li><li>Поддержка 24/7</li></ul>
+        <button class="btn-buy-out" onclick="openBuyModal('90 дней','499 ₽','90')">Выбрать</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div class="section-tag reveal">★ Отзывы</div>
+      <h2 class="section-title reveal">Что говорят игроки</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">Лучший клиент. Ни одного бана за 3 месяца. Обходы нереальные.</p><div class="review-author"><div class="review-avatar">D</div><div><div class="review-name">DarkPlayer</div><div class="review-date">2 недели назад</div></div></div></div>
+      <div class="review-card reveal reveal-d1"><div class="review-stars">★★★★★</div><p class="review-text">Визуал огонь, всё настраивается. Быстрый запуск, никаких лагов.</p><div class="review-author"><div class="review-avatar" style="background:linear-gradient(135deg,#00cec9,#0984e3)">S</div><div><div class="review-name">ShadowX</div><div class="review-date">1 месяц назад</div></div></div></div>
+      <div class="review-card reveal reveal-d2"><div class="review-stars">★★★★★</div><p class="review-text">Взял вечную и не пожалел. Поддержка мгновенная. Рекомендую.</p><div class="review-author"><div class="review-avatar" style="background:linear-gradient(135deg,#6c5ce7,#fd79a8)">N</div><div><div class="review-name">NightWolf</div><div class="review-date">3 недели назад</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-brand">Wexis</div><p class="footer-tagline">Клиент нового поколения. Доминируй там, где другие отстают.</p></div>
+    <div><div class="footer-col-title">Навигация</div><ul class="footer-links"><li><a onclick="window.scrollTo({top:0,behavior:'smooth'})">Главная</a></li><li><a onclick="scrollToEl('features')">Функции</a></li><li><a onclick="scrollToEl('pricing')">Тарифы</a></li></ul></div>
+    <div><div class="footer-col-title">Соцсети</div><ul class="footer-links"><li><a>Telegram</a></li><li><a>Discord</a></li><li><a>VK</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© Wexis 2025–2026</span><span>made by KODEK</span></div>
+</footer>
+</div>
+
+<!-- ========== LOGIN ========== -->
+<div class="page" id="page-login">
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo"><img src="logo.png" alt="W"></div>
+    <h1 class="auth-title">Вход</h1>
+    <p class="auth-sub">Введи данные для входа в аккаунт</p>
+    <div class="form-group"><label class="form-label">Имя пользователя</label><input type="text" class="form-input" id="login-user" placeholder="username"><div class="form-err" id="err-login-user">Введите имя</div></div>
+    <div class="form-group"><label class="form-label">Пароль</label><input type="password" class="form-input" id="login-pass" placeholder="••••••••"><div class="form-err" id="err-login-pass">Неверный пароль</div></div>
+    <button class="btn-form" onclick="doLogin()">Войти →</button>
+    <div class="auth-footer">Нет аккаунта? <a class="auth-link" onclick="goTo('register')">Создать</a><br><br><a class="auth-link" onclick="goTo('landing')">← На главную</a></div>
+  </div>
+</div>
+</div>
+
+<!-- ========== REGISTER ========== -->
+<div class="page" id="page-register">
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo"><img src="logo.png" alt="W"></div>
+    <h1 class="auth-title">Регистрация</h1>
+    <p class="auth-sub">Создай аккаунт за 10 секунд</p>
+    <div class="form-group"><label class="form-label">Имя пользователя</label><input type="text" class="form-input" id="reg-user" placeholder="username"><div class="form-err" id="err-reg-user">Мин. 3 символа или имя занято</div></div>
+    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="reg-email" placeholder="you@mail.com"><div class="form-err" id="err-reg-email">Некорректный email</div></div>
+    <div class="form-group"><label class="form-label">Пароль</label><input type="password" class="form-input" id="reg-pass" placeholder="••••••••"><div class="form-err" id="err-reg-pass">Минимум 6 символов</div></div>
+    <button class="btn-form" onclick="doRegister()">Создать аккаунт →</button>
+    <div class="auth-footer">Уже есть аккаунт? <a class="auth-link" onclick="goTo('login')">Войти</a><br><br><a class="auth-link" onclick="goTo('landing')">← На главную</a></div>
+  </div>
+</div>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div class="page" id="page-dashboard">
+<div class="dash-wrap">
+  <nav class="dash-nav">
+    <div class="nav-brand" onclick="goTo('landing')"><img src="logo.png" alt="W" onerror="this.outerHTML='<div style=&quot;width:22px;height:22px;background:rgba(255,255,255,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800&quot;>W</div>'"><span>Wexis</span></div>
+    <div class="dash-nav-right">
+      <button class="btn-nav-ghost" onclick="goTo('landing')">Главная</button>
+      <button class="btn-nav" onclick="doLogout()">Выйти</button>
+    </div>
+  </nav>
+
+  <div class="cab-container">
+    <h1 class="cab-title">Личный кабинет</h1>
+
+    <div class="cab-table">
+      <div class="cab-row"><div class="cab-label">UID</div><div class="cab-value" id="cab-uid">—</div><div class="cab-action"></div></div>
+      <div class="cab-row"><div class="cab-label">Логин</div><div class="cab-value" id="cab-login">—</div><div class="cab-action"></div></div>
+      <div class="cab-row"><div class="cab-label">E-mail</div><div class="cab-value" id="cab-email">—</div><div class="cab-action"></div></div>
+      <div class="cab-row"><div class="cab-label">HWID</div><div class="cab-value mono" id="cab-hwid">—</div><div class="cab-action"><button class="cab-btn" onclick="showResetHwid()">Сбросить (150₽)</button></div></div>
+      <div class="cab-row"><div class="cab-label">Подписка</div><div class="cab-value" id="cab-sub">—</div><div class="cab-action"><button class="cab-btn" onclick="openBuyModal('Навсегда','699 ₽','lifetime')">Продлить</button></div></div>
+      <div class="cab-row"><div class="cab-label">Дата регистрации</div><div class="cab-value" id="cab-date">—</div><div class="cab-action"></div></div>
+      <div class="cab-row"><div class="cab-label">Активация ключа</div><div class="cab-value"><input type="text" class="cab-input" id="cab-key" placeholder="Введите ключ"></div><div class="cab-action"><button class="cab-btn" onclick="activateKey()">Активировать</button></div></div>
+    </div>
+
+    <div class="cab-buttons">
+      <button class="cab-action-btn" onclick="notify('info','Скоро','В разработке')">Мои промокоды</button>
+      <button class="cab-action-btn" onclick="notify('info','Скоро','В разработке')">Купленные товары</button>
+      <button class="cab-action-btn" onclick="notify('info','Загрузка','Скачивание...')">Скачать лаунчер</button>
+      <button class="cab-action-btn" onclick="showChangePass()">Сменить пароль</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PASS MODAL -->
+<div class="modal-overlay" id="pass-modal" onclick="closePassModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closePassModal()">×</button>
+    <div class="modal-title">Сменить пароль</div>
+    <div class="modal-desc">Введите новый пароль (минимум 6 символов)</div>
+    <div class="form-group"><input type="password" class="form-input" id="new-pass-input" placeholder="Новый пароль"></div>
+    <button class="btn-form" onclick="doChangePass()">Сохранить</button>
+  </div>
+</div>
+
+<!-- HWID RESET MODAL -->
+<div class="modal-overlay" id="hwid-modal" onclick="closeHwidModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeHwidModal()">×</button>
+    <div class="modal-title">Сброс HWID</div>
+    <div class="modal-desc">Введите ключ сброса (покупается отдельно за 150₽)</div>
+    <div class="form-group"><input type="text" class="form-input" id="hwid-reset-key" placeholder="RESET-XXXXXXXX"></div>
+    <button class="btn-form" onclick="doResetHwid()">Сбросить</button>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget" id="chat-widget">
+  <button class="chat-toggle" id="chat-toggle" onclick="toggleChat()">?</button>
+  <div class="chat-popup" id="chat-popup">
+    <div class="chat-popup-header"><span>Поддержка</span><button class="chat-popup-close" onclick="toggleChat()">×</button></div>
+    <div class="chat-popup-msgs" id="widget-msgs"><div class="msg bot"><div class="bubble">Привет! Чем помочь?</div></div></div>
+    <div class="chat-popup-input"><input type="text" id="widget-input" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendWidgetMsg()"><button onclick="sendWidgetMsg()">→</button></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
